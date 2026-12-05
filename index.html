@@ -2,6 +2,9 @@
 <html lang="de" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
+<!-- Sicherheit: erlaubt nur Inhalte von dieser Domain plus die unten genannten Quellen. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'unsafe-eval'; img-src 'self' https://images.unsplash.com; style-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>/agile elevation/ – Agile Beratung, Coaching &amp; Ausbildung seit 2015</title>
 <meta name="description" content="Drei erfahrene Agile Coaches, Trainer und Berater begleiten Ihre Organisation persönlich: Organisationsentwicklung, Führungskräfteentwicklung, Workshops und Trainings. Gebündelte Senior-Expertise seit 2015.">
@@ -33,21 +36,11 @@
 <meta name="twitter:image" content="https://www.agile-elevation.de/AgileElevation_EOS7541.jpg">
 <meta name="twitter:image:alt" content="/agile elevation/ – Agile Beratung, Coaching und Ausbildung">
 
-<!-- Tailwind CSS
-     ACHTUNG – nur für Entwicklung/Vorschau: Der CDN-Build kompiliert das komplette
-     Utility-CSS im Browser des Besuchers und ist laut Tailwind ausdrücklich nicht für
-     den Produktivbetrieb gedacht (spürbare Verzögerung beim ersten Rendern).
-     Für den Livegang empfiehlt sich ein CLI-Build (tailwind.config.js liegt bereit):
-       npx tailwindcss -c tailwind.config.js -o tailwind.css --minify
-     und danach in allen Seiten die beiden Tailwind-<script>-Tags durch
-       <link rel="stylesheet" href="tailwind.css">
-     ersetzen. -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="tailwind-cdn-config.js"></script>
 
 <!-- Alpine.js (inkl. Collapse-Plugin) für Navigation, Tabs und Akkordeon -->
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs-collapse/3.13.5/cdn.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.5/cdn.min.js"></script>
+<!-- integrity: der Browser führt die Datei nur aus, wenn sie Byte für Byte unverändert ist -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs-collapse/3.13.5/cdn.min.js" integrity="sha384-2OH1oWuzGQTwIVsefc3w96FepRDcaddeEJiyo8ZXCQA4jP7C4mQMdI70jDKtgq0R" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.5/cdn.min.js" integrity="sha384-BxpSbjbDhVKwnC1UfcjsNEuMuxg4af5IXOaSi1Iq5rASQ/9a7uslhEXbP9UI/fXo" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 <!-- Schriften, Basis-Styles, Animationen (gemeinsam mit den Unterseiten) -->
 <link rel="stylesheet" href="site.css">
@@ -176,6 +169,8 @@
   }
 }
 </script>
+<!-- Tailwind als feste, lokal gebaute Datei (statt Live-Skript von cdn.tailwindcss.com) -->
+<link rel="stylesheet" href="tailwind.css">
 </head>
 
 <body class="bg-white font-sans text-ink-800 antialiased">
@@ -337,7 +332,7 @@
         <div class="relative overflow-hidden">
           <!-- PLATZHALTER-PORTRÄT: vor dem Livegang durch das echte Foto von Björn Andersson ersetzen (quadratisch, min. 800x800px) -->
           <img
-            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&h=800&q=80"
+            src="team-bjoern-andersson.jpg"
             alt="Porträt von Björn Andersson"
             loading="lazy" decoding="async" width="800" height="800"
             class="aspect-square w-full object-cover object-center transition duration-700 group-hover:scale-[1.04]">
@@ -386,7 +381,7 @@
         <div class="relative overflow-hidden">
           <!-- PLATZHALTER-PORTRÄT: vor dem Livegang durch das echte Foto von Fabian Schiller ersetzen (quadratisch, min. 800x800px) -->
           <img
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&h=800&q=80"
+            src="team-fabian-schiller.jpg"
             alt="Porträt von Fabian Schiller"
             loading="lazy" decoding="async" width="800" height="800"
             class="aspect-square w-full object-cover object-center transition duration-700 group-hover:scale-[1.04]">
@@ -436,7 +431,7 @@
         <div class="relative overflow-hidden">
           <!-- PLATZHALTER-PORTRÄT: vor dem Livegang durch das echte Foto von Martin Heider ersetzen (quadratisch, min. 800x800px) -->
           <img
-            src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&h=800&q=80"
+            src="team-martin-heider.jpg"
             alt="Porträt von Martin Heider"
             loading="lazy" decoding="async" width="800" height="800"
             class="aspect-square w-full object-cover object-center transition duration-700 group-hover:scale-[1.04]">
@@ -1147,110 +1142,7 @@
   <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
 </button>
 
-<script>
-/* ---------------------------------------------------------------------
-   Vanilla JS: Scroll-Reveal, Jahr im Footer, Back-to-Top, Scrollspy
-   --------------------------------------------------------------------- */
-document.addEventListener('DOMContentLoaded', function () {
-
-  /* 1. Scroll-Reveal ------------------------------------------------- */
-  var revealItems = document.querySelectorAll('.reveal');
-
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry, i) {
-        if (entry.isIntersecting) {
-          var el = entry.target;
-          // leichte Staffelung innerhalb eines Viewports
-          el.style.transitionDelay = Math.min(i * 70, 350) + 'ms';
-          el.classList.add('is-visible');
-          observer.unobserve(el);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-
-    revealItems.forEach(function (el) { observer.observe(el); });
-  } else {
-    revealItems.forEach(function (el) { el.classList.add('is-visible'); });
-  }
-
-  /* 2. Aktuelles Jahr im Footer -------------------------------------- */
-  var yearEl = document.getElementById('year');
-  if (yearEl) { yearEl.textContent = new Date().getFullYear(); }
-
-  /* 3. Back-to-Top ---------------------------------------------------- */
-  var toTop = document.getElementById('to-top');
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  function toggleToTop() {
-    var visible = window.scrollY > 600;
-    toTop.classList.toggle('opacity-0', !visible);
-    toTop.classList.toggle('translate-y-4', !visible);
-    toTop.classList.toggle('pointer-events-none', !visible);
-    toTop.classList.toggle('opacity-100', visible);
-    toTop.classList.toggle('translate-y-0', visible);
-    // Unsichtbar = auch per Tastatur/Screenreader nicht erreichbar
-    toTop.tabIndex = visible ? 0 : -1;
-    toTop.setAttribute('aria-hidden', visible ? 'false' : 'true');
-  }
-
-  window.addEventListener('scroll', toggleToTop, { passive: true });
-  toggleToTop();
-
-  toTop.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-    document.getElementById('main').focus({ preventScroll: true });
-  });
-
-  /* 4. Aktiver Navigationspunkt beim Scrollen (Scrollspy) -------------- */
-  var spyIds = ['team', 'leistungen', 'impulse', 'kontakt'];
-  var spySections = spyIds
-    .map(function (id) { return document.getElementById(id); })
-    .filter(Boolean);
-  var desktopLinks = document.querySelectorAll('header nav a[data-spy].nav-link');
-  var mobileLinks = document.querySelectorAll('#mobile-menu nav a[data-spy]');
-
-  function setActiveNav(activeId) {
-    desktopLinks.forEach(function (link) {
-      var isActive = link.getAttribute('data-spy') === activeId;
-      link.classList.toggle('nav-link-active', isActive);
-      if (isActive) {
-        link.setAttribute('aria-current', 'true');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-    mobileLinks.forEach(function (link) {
-      var isActive = link.getAttribute('data-spy') === activeId;
-      link.classList.toggle('mobile-link-active', isActive);
-      if (isActive) {
-        link.setAttribute('aria-current', 'true');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-  }
-
-  if ('IntersectionObserver' in window && spySections.length) {
-    var navObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          setActiveNav(entry.target.getAttribute('id'));
-        }
-      });
-    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
-
-    spySections.forEach(function (section) { navObserver.observe(section); });
-
-    // Beim Klick sofort aktiv setzen (für direktes Feedback)
-    document.querySelectorAll('header a[data-spy]').forEach(function (link) {
-      link.addEventListener('click', function () {
-        setActiveNav(link.getAttribute('data-spy'));
-      });
-    });
-  }
-});
-</script>
+<script defer src="site.js"></script>
 
 </body>
 </html>

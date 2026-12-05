@@ -2,6 +2,9 @@
 <html lang="de" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
+<!-- Sicherheit: erlaubt nur Inhalte von dieser Domain plus die unten genannten Quellen. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Impressum – /agile elevation/</title>
 <meta name="description" content="Impressum und Anbieterkennzeichnung von /agile elevation/ – Agile Beratung, Coaching und Ausbildung.">
@@ -10,9 +13,8 @@
 <meta name="theme-color" content="#212529">
 <link rel="icon" href="agile-elevation-logo.9fe89588.svg" type="image/svg+xml">
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="tailwind-cdn-config.js"></script>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="tailwind.css">
 </head>
 
 <body class="bg-white font-sans text-ink-800 antialiased">
@@ -138,6 +140,6 @@
   </div>
 </footer>
 
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script defer src="site.js"></script>
 </body>
 </html>

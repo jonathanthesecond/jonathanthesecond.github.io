@@ -1,0 +1,9 @@
+# GitHub Pages: Diese Dateien werden nicht öffentlich ausgeliefert.
+# (Lokale Werkzeuge und Notizen gehören nicht auf die Live-Seite.)
+exclude:
+  - serve.ps1
+  - README.md
+  - tailwind.config.js
+  - tailwind-cdn-config.js
+  - .claude
+  - _config.yml
